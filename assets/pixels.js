@@ -236,6 +236,17 @@ const SCENES = {
       else { DIG[+c].split('|').forEach((r, j) => [...r].forEach((q, k) => q === '#' && g.on(x + k, y + j, 2))); x += 6; }
     });
   },
+  /* a strip of video. .avi keeps every picture whole, .mp4 one whole picture and then only the cells that changed */
+  video(g, t, o) {
+    const W = 28, H = 21, step = W + 4, off = floor(t * 5), y0 = floor((g.h - H) / 2);
+    const shot = (n) => { const a = new Uint8Array(W * H), k = mod(n, 16), sx = 3 + k * 1.5, sy = 11 - sin((k / 15) * PI) * 6; for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const hill = 15 - round(2.5 * sin(x / 4 + 1) + 1.5 * sin(x / 2.2)); if (y === hill || (y > hill && (x + y) % 3 === 0) || (y < hill && hypot(x - sx, y - sy) < 3.2)) a[y * W + x] = 1; } return a; };
+    for (let n = floor(off / step); n * step - off < g.w; n++) {
+      const x0 = n * step - off, whole = !o.changes || mod(n, 6) === 0, now = shot(n), was = whole ? null : shot(n - 1);
+      for (let x = 0; x < W; x++) { g.on(x0 + x, y0, whole ? 2 : 1); g.on(x0 + x, y0 + H - 1, whole ? 2 : 1); }
+      for (let y = 0; y < H; y++) { g.on(x0, y0 + y, whole ? 2 : 1); g.on(x0 + W - 1, y0 + y, whole ? 2 : 1); }
+      for (let i = 0; i < now.length; i++) if (whole ? now[i] : now[i] !== was[i]) g.on(x0 + (i % W), y0 + floor(i / W), 2);
+    }
+  },
   /* the Hush screen */
   hush(g, t, o) {
     g.cx = floor(g.w / 2); g.r = 38; g.cy = floor(g.h * 0.42);

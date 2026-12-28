@@ -70,7 +70,33 @@ a:focus-visible,button:focus-visible{outline:4px solid #B8C9E2;outline-offset:4p
 </div>
 </div>
 </section>
-<section style="max-width: 1160px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: 96px; padding-bottom: 96px">
+<section id="video" style="max-width: 1160px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: 96px; padding-bottom: 48px">
+<h2 style="margin: 0; font-weight: 400; font-size: 56px; line-height: 1.05; text-wrap: balance">From .avi to .mp4</h2>
+<p style="margin: 0; font-size: 37.33px; line-height: 1.2; text-wrap: pretty; margin-top: 24px; max-width: 760px">The camera saves video as .avi, an old format that phones often can’t play. Charmatic turns each one into an .mp4 while it copies it.</p>
+<div style="display: flex; flex-direction: column; gap: 40px; margin-top: 56px">
+<div><p style="margin: 0 0 16px">The camera’s .avi saves every picture whole.</p><div style="position: relative; height: 88px"><canvas data-ref="avi" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas></div></div>
+<div><p style="margin: 0 0 16px">The .mp4 saves one whole picture a second, then only what changes.</p><div style="position: relative; height: 88px"><canvas data-ref="mp4" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas></div></div>
+</div>
+<ul style="margin: 88px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 48px">
+<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 96px">
+<h3 style="margin: 0; font-weight: 400; font-size: 56px; line-height: 1.05; text-wrap: balance; flex: 1 1 420px">It unpacks the pictures</h3>
+<p style="margin: 0; font-size: 37.33px; line-height: 1.2; text-wrap: pretty; flex: 1 1 420px; min-width: 0">A Charmera video is a stack of JPEG photos, 30 a second, with the sound beside them. Many are repeats, because the camera often takes only about 15. Charmatic keeps the repeats, so picture and sound stay together.</p>
+</li>
+<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 96px">
+<h3 style="margin: 0; font-weight: 400; font-size: 56px; line-height: 1.05; text-wrap: balance; flex: 1 1 420px">Your phone packs them again</h3>
+<p style="margin: 0; font-size: 37.33px; line-height: 1.2; text-wrap: pretty; flex: 1 1 420px; min-width: 0">The phone’s own video encoder makes H.264 video and AAC sound, which nearly every phone, browser and chat app can play. Nothing is uploaded. The app has no internet permission.</p>
+</li>
+<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 96px">
+<h3 style="margin: 0; font-weight: 400; font-size: 56px; line-height: 1.05; text-wrap: balance; flex: 1 1 420px">It checks the copy</h3>
+<p style="margin: 0; font-size: 37.33px; line-height: 1.2; text-wrap: pretty; flex: 1 1 420px; min-width: 0">The new video must be as long as the original, picture and sound. If it isn’t, Charmatic throws the copy away. The .avi stays on the camera, unchanged.</p>
+</li>
+<li style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px 96px">
+<h3 style="margin: 0; font-weight: 400; font-size: 56px; line-height: 1.05; text-wrap: balance; flex: 1 1 420px">It fixes the date</h3>
+<p style="margin: 0; font-size: 37.33px; line-height: 1.2; text-wrap: pretty; flex: 1 1 420px; min-width: 0">The camera labels its videos 29 June 2010. Charmatic writes in the day and time from the camera’s clock.</p>
+</li>
+</ul>
+</section>
+<section style="max-width: 1160px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: 48px; padding-bottom: 96px">
 <p style="margin: 0; max-width: 760px">Still in development and not on Google Play yet. It needs Android 10 or newer. Unofficial: not affiliated with, endorsed by or sponsored by Eastman Kodak Company or RETO Production Ltd.</p>
 </section>
 <section id="give" data-ref="giveRoot" style="position: relative; overflow: hidden">
@@ -106,6 +132,9 @@ class Component extends DCLogic {
       if (this.gone) return;
       if (!window.PunkPixels || !window.PunkBlindBox) { this.wait = setTimeout(begin, 60); return; }
       const run = window.PunkPixels.run, el = this.el;
+      const cell = el.avi.clientWidth > 640 ? 4 : 3;
+      this.live.avi = run(el.avi, 'video', { cell });
+      this.live.mp4 = run(el.mp4, 'video', { cell, changes: true });
       this.live.box = window.PunkBlindBox.start(el.boxes, el.boxStage, el.cameras, (box) => {
         this.setState({ box }, () => { if (box.phase === 'named' && this.el.boxAgain) this.el.boxAgain.focus({ preventScroll: true }); });
       });
@@ -123,6 +152,8 @@ class Component extends DCLogic {
     const { phase, edition: e } = this.state.box;
     return {
       supportHref: this.props.supportUrl || 'https://ko-fi.com/T0G12D9ZK5',
+      avi: this.ref('avi'),
+      mp4: this.ref('mp4'),
       boxes: this.ref('boxes'),
       boxRoot: this.ref('boxRoot'),
       boxStage: this.ref('boxStage'),
