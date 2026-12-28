@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hush: endless sleep sounds for Android</title>
+<meta name="description" content="Endless sleep sounds for Android, made live on the phone. Free, offline, no ads.">
+<link rel="canonical" href="https://punk-tactics.github.io/hush.html">
+<meta name="theme-color" content="#0E1116">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Punk Tactics">
+<meta property="og:title" content="Hush: endless sleep sounds for Android">
+<meta property="og:description" content="Endless sleep sounds for Android, made live on the phone. Free, offline, no ads.">
+<meta property="og:url" content="https://punk-tactics.github.io/hush.html">
+<meta property="og:image" content="https://punk-tactics.github.io/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preload" href="assets/jersey10.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Jersey 10';src:url(assets/jersey10.woff2) format('woff2');font-display:swap}
+html{scroll-behavior:smooth;background:#0E1116}
+body{margin:0;background:#0E1116}
+a{color:#B8C9E2}a:hover{color:#FFFFFF}
+a:focus-visible,button:focus-visible{outline:4px solid #B8C9E2;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div style="font-family: 'Jersey 10', 'Courier New', monospace; font-size: 28px; line-height: 1.3; color: #B8C9E2; background: #0E1116; overflow: hidden">
+<div data-ref="heroRoot" style="position: relative">
+<canvas data-ref="hero" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
+<header style="position: relative; z-index: 2; max-width: 1160px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: 24px; padding-bottom: 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px">
+<a href="./" data-clear="box" style="color: #B8C9E2; display: block"><svg role="img" aria-label="Punk Tactics" width="164" height="62" viewBox="0 0 82 31" fill="currentColor" shape-rendering="crispEdges" style="display: block"><path d="M19 0h1v1h-1zM25 0h1v1h-1zM19 1h2v1h-2zM24 1h2v1h-2zM14 2h2v1h-2zM19 2h3v1h-3zM23 2h1v1h-1zM25 2h1v1h-1zM29 2h2v1h-2zM15 3h2v1h-2zM19 3h1v1h-1zM21 3h3v1h-3zM25 3h1v1h-1zM27 3h3v1h-3zM15 4h1v1h-1zM17 4h3v1h-3zM21 4h3v1h-3zM25 4h3v1h-3zM29 4h1v1h-1zM10 5h2v1h-2zM14 5h2v1h-2zM17 5h3v1h-3zM21 5h2v1h-2zM24 5h3v1h-3zM28 5h1v1h-1zM38 5h9v1h-9zM49 5h3v1h-3zM56 5h3v1h-3zM60 5h3v1h-3zM68 5h3v1h-3zM72 5h3v1h-3zM79 5h3v1h-3zM11 6h6v1h-6zM18 6h2v1h-2zM21 6h2v1h-2zM24 6h3v1h-3zM28 6h1v1h-1zM38 6h10v1h-10zM49 6h3v1h-3zM56 6h3v1h-3zM60 6h4v1h-4zM68 6h3v1h-3zM72 6h3v1h-3zM78 6h4v1h-4zM11 7h2v1h-2zM14 7h3v1h-3zM18 7h2v1h-2zM21 7h2v1h-2zM24 7h2v1h-2zM27 7h1v1h-1zM38 7h10v1h-10zM49 7h3v1h-3zM56 7h3v1h-3zM60 7h5v1h-5zM68 7h3v1h-3zM72 7h3v1h-3zM77 7h5v1h-5zM11 8h3v1h-3zM15 8h10v1h-10zM26 8h2v1h-2zM38 8h3v1h-3zM45 8h3v1h-3zM49 8h3v1h-3zM56 8h3v1h-3zM60 8h6v1h-6zM68 8h3v1h-3zM72 8h3v1h-3zM76 8h5v1h-5zM8 9h10v1h-10zM24 9h4v1h-4zM38 9h3v1h-3zM45 9h3v1h-3zM49 9h3v1h-3zM56 9h3v1h-3zM60 9h7v1h-7zM68 9h3v1h-3zM72 9h8v1h-8zM9 10h2v1h-2zM12 10h4v1h-4zM27 10h2v1h-2zM38 10h10v1h-10zM49 10h3v1h-3zM56 10h3v1h-3zM60 10h11v1h-11zM72 10h7v1h-7zM0 11h4v1h-4zM9 11h5v1h-5zM18 11h1v1h-1zM29 11h1v1h-1zM38 11h10v1h-10zM49 11h3v1h-3zM56 11h3v1h-3zM60 11h11v1h-11zM72 11h7v1h-7zM0 12h1v1h-1zM3 12h2v1h-2zM9 12h3v1h-3zM15 12h1v1h-1zM17 12h1v1h-1zM21 12h1v1h-1zM30 12h1v1h-1zM38 12h9v1h-9zM49 12h3v1h-3zM56 12h3v1h-3zM60 12h3v1h-3zM64 12h7v1h-7zM72 12h8v1h-8zM0 13h2v1h-2zM5 13h2v1h-2zM10 13h2v1h-2zM14 13h1v1h-1zM16 13h1v1h-1zM20 13h1v1h-1zM23 13h5v1h-5zM31 13h1v1h-1zM38 13h3v1h-3zM49 13h3v1h-3zM56 13h3v1h-3zM60 13h3v1h-3zM65 13h6v1h-6zM72 13h3v1h-3zM76 13h5v1h-5zM1 14h1v1h-1zM3 14h2v1h-2zM6 14h2v1h-2zM10 14h1v1h-1zM16 14h1v1h-1zM19 14h1v1h-1zM23 14h1v1h-1zM25 14h1v1h-1zM27 14h1v1h-1zM32 14h1v1h-1zM38 14h3v1h-3zM49 14h10v1h-10zM60 14h3v1h-3zM66 14h5v1h-5zM72 14h3v1h-3zM77 14h5v1h-5zM1 15h1v1h-1zM5 15h5v1h-5zM11 15h4v1h-4zM19 15h1v1h-1zM32 15h1v1h-1zM38 15h3v1h-3zM49 15h10v1h-10zM60 15h3v1h-3zM67 15h4v1h-4zM72 15h3v1h-3zM78 15h4v1h-4zM2 16h3v1h-3zM6 16h2v1h-2zM11 16h1v1h-1zM15 16h4v1h-4zM24 16h3v1h-3zM30 16h1v1h-1zM33 16h1v1h-1zM38 16h3v1h-3zM50 16h8v1h-8zM60 16h3v1h-3zM68 16h3v1h-3zM72 16h3v1h-3zM79 16h3v1h-3zM2 17h1v1h-1zM5 17h3v1h-3zM11 17h4v1h-4zM18 17h1v1h-1zM33 17h1v1h-1zM2 18h3v1h-3zM6 18h2v1h-2zM12 18h1v1h-1zM15 18h2v1h-2zM18 18h1v1h-1zM23 18h1v1h-1zM30 18h4v1h-4zM1 19h1v1h-1zM5 19h5v1h-5zM12 19h3v1h-3zM18 19h1v1h-1zM24 19h1v1h-1zM29 19h1v1h-1zM33 19h1v1h-1zM38 19h6v1h-6zM46 19h4v1h-4zM53 19h4v1h-4zM59 19h6v1h-6zM66 19h2v1h-2zM70 19h4v1h-4zM77 19h5v1h-5zM1 20h1v1h-1zM3 20h2v1h-2zM6 20h2v1h-2zM10 20h1v1h-1zM13 20h1v1h-1zM16 20h1v1h-1zM19 20h1v1h-1zM25 20h4v1h-4zM32 20h1v1h-1zM38 20h6v1h-6zM45 20h6v1h-6zM52 20h6v1h-6zM59 20h6v1h-6zM66 20h2v1h-2zM69 20h6v1h-6zM76 20h6v1h-6zM0 21h2v1h-2zM5 21h2v1h-2zM9 21h3v1h-3zM13 21h3v1h-3zM19 21h1v1h-1zM32 21h1v1h-1zM40 21h2v1h-2zM45 21h2v1h-2zM49 21h2v1h-2zM52 21h2v1h-2zM56 21h2v1h-2zM61 21h2v1h-2zM66 21h2v1h-2zM69 21h2v1h-2zM73 21h2v1h-2zM76 21h2v1h-2zM0 22h1v1h-1zM3 22h2v1h-2zM8 22h1v1h-1zM11 22h1v1h-1zM20 22h1v1h-1zM31 22h1v1h-1zM40 22h2v1h-2zM45 22h2v1h-2zM49 22h2v1h-2zM52 22h2v1h-2zM61 22h2v1h-2zM66 22h2v1h-2zM69 22h2v1h-2zM76 22h5v1h-5zM0 23h4v1h-4zM8 23h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM21 23h2v1h-2zM29 23h2v1h-2zM40 23h2v1h-2zM45 23h6v1h-6zM52 23h2v1h-2zM61 23h2v1h-2zM66 23h2v1h-2zM69 23h2v1h-2zM77 23h5v1h-5zM8 24h2v1h-2zM12 24h1v1h-1zM27 24h2v1h-2zM40 24h2v1h-2zM45 24h6v1h-6zM52 24h2v1h-2zM56 24h2v1h-2zM61 24h2v1h-2zM66 24h2v1h-2zM69 24h2v1h-2zM73 24h2v1h-2zM80 24h2v1h-2zM8 25h1v1h-1zM11 25h1v1h-1zM13 25h14v1h-14zM40 25h2v1h-2zM45 25h2v1h-2zM49 25h2v1h-2zM52 25h6v1h-6zM61 25h2v1h-2zM66 25h2v1h-2zM69 25h6v1h-6zM76 25h6v1h-6zM8 26h4v1h-4zM16 26h1v1h-1zM20 26h1v1h-1zM22 26h4v1h-4zM40 26h2v1h-2zM45 26h2v1h-2zM49 26h2v1h-2zM53 26h4v1h-4zM61 26h2v1h-2zM66 26h2v1h-2zM70 26h4v1h-4zM76 26h5v1h-5zM16 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM22 27h4v1h-4zM16 28h2v1h-2zM19 28h1v1h-1zM23 28h2v1h-2zM15 29h1v1h-1zM18 29h1v1h-1zM23 29h1v1h-1zM15 30h4v1h-4z"></path></svg></a>
+</header>
+<div style="position: relative; max-width: 1160px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; min-height: 720px; padding-top: 320px; padding-bottom: 72px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px">
+<h1 data-clear="1" style="margin: 0; font-weight: 400; font-size: clamp(74.67px, round(down, 11vw, 18.667px), 112px); line-height: 0.92; text-wrap: balance">Hush</h1>
+<p data-clear="1" style="margin: 0; font-size: 37.33px; line-height: 1.2; text-wrap: pretty; max-width: 620px; text-wrap: balance">Endless sleep sounds for Android. Free, offline, no ads.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px 40px; margin-top: 12px">
+<a href="https://github.com/Punk-Tactics/hush" style="display: inline-flex; align-items: center; justify-content: center; min-height: 64px; padding: 0 36px; box-sizing: border-box; background: #B8C9E2; color: #0E1116; font-size: 37.33px; line-height: 1; text-decoration: none; text-align: center">Get the code on GitHub</a>
+</div>
+</div>
+</div>
+<main>
+<section style="max-width: 1160px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: 96px; padding-bottom: 96px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 56px 72px">
+<div style="flex: 1 1 380px; min-width: 0; max-width: 520px; display: flex; flex-direction: column; gap: 24px">
+<h2 style="margin: 0; font-weight: 400; font-size: 56px; line-height: 1.05; text-wrap: balance">Listen first</h2>
+<p style="margin: 0; font-size: 37.33px; line-height: 1.2; text-wrap: pretty">Eight sounds: White, Pink, Brown, Womb, Rain, Fan, Car and Plane.</p>
+<p style="margin: 0">Your browser makes them the way the app does. Here each one repeats every 12 seconds. In the app they never repeat.</p>
+<p style="margin: 0">Start with the volume low. Near a baby, keep it low and the speaker at a safe distance.</p>
+</div>
+<div style="flex: 0 1 400px; min-width: 0; width: 100%; margin: 0 auto">
+<div data-on-pointerdown="down" data-on-pointerup="up" style="position: relative; height: 720px; overflow: hidden; touch-action: pan-y; user-select: none">
+<canvas data-ref="demo" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
+<div aria-live="polite" style="position: absolute; left: 0; right: 0; top: calc(42% - 12px); text-align: center; font-size: 74.67px; line-height: 48px; pointer-events: none"><span data-text="soundName">Rain</span></div>
+<button type="button" data-on-click="prev" aria-label="Previous sound" style="position: absolute; left: calc(50% - 146px); top: calc(42% - 16px); width: 60px; height: 60px; padding: 0; border: 0; background: transparent; cursor: pointer"></button>
+<button type="button" data-on-click="next" aria-label="Next sound" style="position: absolute; left: calc(50% + 86px); top: calc(42% - 16px); width: 60px; height: 60px; padding: 0; border: 0; background: transparent; cursor: pointer"></button>
+<button type="button" data-on-click="toggle" aria-label="Play Rain" data-bind-aria-label="{playLabel}" style="position: absolute; left: calc(50% - 56px); top: calc(42% + 184px); width: 112px; height: 112px; border-radius: 50%; padding: 0; border: 0; background: transparent; cursor: pointer"></button>
+</div>
+</div>
+</section>
+<section style="max-width: 1160px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: 48px; padding-bottom: 96px">
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 48px 96px">
+<li style="margin: 0; font-size: 37.33px; line-height: 1.2; text-wrap: pretty">Plays all night with the screen locked, or fades out after 30 minutes to 8 hours.</li>
+<li style="margin: 0; font-size: 37.33px; line-height: 1.2; text-wrap: pretty">No recordings, so there is no loop to notice.</li>
+<li style="margin: 0; font-size: 37.33px; line-height: 1.2; text-wrap: pretty">If the Bluetooth speaker drops out, Hush pauses. It never jumps to the phone’s speaker.</li>
+<li style="margin: 0; font-size: 37.33px; line-height: 1.2; text-wrap: pretty">No internet permission, no accounts, no analytics.</li>
+</ul>
+<p style="margin: 64px 0 0; max-width: 640px">Hush isn’t on Google Play yet. For now you build it from the code. It needs Android 8 or newer.</p>
+</section>
+<section id="give" data-ref="giveRoot" style="position: relative; overflow: hidden">
+<canvas data-ref="fish" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
+<div style="position: relative; max-width: 1160px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: clamp(128px, calc(1650px - 165vw), 340px); padding-bottom: 96px; min-height: 640px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 24px">
+<h2 data-clear="1" style="margin: 0; font-weight: 400; font-size: 56px; line-height: 1.05; text-wrap: balance; max-width: 560px">Slept well?</h2>
+</div>
+</section>
+<nav aria-label="Other apps" style="max-width: 1160px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: 72px; padding-bottom: 96px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 16px 56px">
+<p style="margin: 0; font-size: 37.33px; line-height: 1.2; text-wrap: pretty">Also free to take</p>
+<a href="ep2350.html" style="display: inline-flex; align-items: center; min-height: 64px; font-size: 56px; line-height: 1; color: #B8C9E2; text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 8px">ep2350</a>
+<a href="charmatic.html" style="display: inline-flex; align-items: center; min-height: 64px; font-size: 56px; line-height: 1; color: #B8C9E2; text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 8px">Charmatic</a>
+</nav>
+</main>
+</div>
+<script src="assets/pixels.js"></script>
+<script src="assets/page.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.el = {};
+    this.live = {};
+    this.refs = {};
+    this.state = { i: 4, playing: false };
+    this.list = ['white', 'pink', 'brown', 'womb', 'rain', 'fan', 'car', 'plane'];
+    this.names = ['White', 'Pink', 'Brown', 'Womb', 'Rain', 'Fan', 'Car', 'Plane'];
+  }
+  ref(name) { return this.refs[name] || (this.refs[name] = (node) => { this.el[name] = node; }); }
+  componentDidMount() {
+    const begin = () => {
+      if (this.gone) return;
+      if (!window.PunkPixels) { this.wait = setTimeout(begin, 60); return; }
+      const run = window.PunkPixels.run, el = this.el;
+      this.live.hero = run(el.hero, 'app', { icon: 'moon', field: 'womb', y: 0.27, scale: 3, start: 20 }, el.heroRoot);
+      this.view = { sound: 'rain', from: 'rain', changed: -9, dir: 1, playing: false };
+      this.live.demo = run(el.demo, 'hush', this.view);
+      this.live.fish = run(el.fish, 'fish', { x: el.fish.clientWidth > 760 ? 0.74 : 0.5, y: el.fish.clientWidth > 760 ? 0.5 : 0.2, start: 4 }, el.giveRoot);
+    };
+    begin();
+  }
+  componentWillUnmount() {
+    this.gone = true;
+    clearTimeout(this.wait);
+    Object.values(this.live).forEach((s) => s.stop());
+    if (this.sound) this.sound.close();
+  }
+  go(dir) {
+    if (!this.live.demo) return;
+    const i = (this.state.i + dir + 8) % 8;
+    Object.assign(this.view, { from: this.view.sound, sound: this.list[i], changed: this.live.demo.t, dir });
+    this.live.demo.draw();
+    this.setState({ i });
+    if (this.state.playing) this.sound.play(this.list[i]);
+  }
+  toggle() {
+    if (!this.live.demo) return;
+    this.sound = this.sound || window.PunkPixels.player();
+    const playing = !this.state.playing && this.sound.play(this.list[this.state.i]);
+    if (!playing) this.sound.stop();
+    this.view.playing = playing;
+    this.live.demo.draw();
+    this.setState({ playing });
+  }
+  renderVals() {
+    return {
+      supportHref: this.props.supportUrl || '#give',
+      hero: this.ref('hero'),
+      heroRoot: this.ref('heroRoot'),
+      demo: this.ref('demo'),
+      soundName: this.names[this.state.i],
+      playLabel: (this.state.playing ? 'Pause ' : 'Play ') + this.names[this.state.i],
+      prev: () => this.go(-1),
+      next: () => this.go(1),
+      toggle: () => this.toggle(),
+      down: (e) => { this.from = e.clientX; },
+      up: (e) => { const d = e.clientX - (this.from ?? e.clientX); this.from = null; if (Math.abs(d) > 52) this.go(d < 0 ? 1 : -1); },
+      fish: this.ref('fish'), giveRoot: this.ref('giveRoot')
+    };
+  }
+}
+mount(Component);
+</script>
+</body>
+</html>
