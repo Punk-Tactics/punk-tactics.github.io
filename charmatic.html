@@ -40,7 +40,6 @@ a:focus-visible,button:focus-visible{outline:4px solid #B8C9E2;outline-offset:4p
 <main>
 <section id="blind-box" data-ref="boxRoot" style="position: relative; overflow: hidden; color: #B8C9E2" data-bind-style="position: relative; overflow: hidden; color: {boxInk}">
 <canvas data-ref="boxes" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block"></canvas>
-<img data-ref="cameras" src="assets/cameras.webp" alt="" style="display: none">
 <div style="position: relative; max-width: 1160px; margin: 0 auto; padding-left: 24px; padding-right: 24px; box-sizing: border-box; padding-top: 48px; padding-bottom: 96px; display: flex; flex-direction: column; align-items: center; text-align: center">
 <div style="min-height: 148px">
 <div data-if="boxClosed" style="display: contents">
@@ -65,7 +64,7 @@ a:focus-visible,button:focus-visible{outline:4px solid #B8C9E2;outline-offset:4p
 <button type="button" data-ref="boxAgain" data-on-click="tryAgain" style="min-height: 64px; margin-top: 24px; padding: 0 36px; border: 0; background: #B8C9E2; color: #0E1116; font-family: inherit; font-size: 37.33px; line-height: 1; cursor: pointer" data-bind-style="min-height: 64px; margin-top: 24px; padding: 0 36px; border: 0; background: {boxAccent}; color: {boxOn}; font-family: inherit; font-size: 37.33px; line-height: 1; cursor: pointer">Try again</button>
 </div>
 <div data-if="boxClosed" style="display: contents">
-<p style="margin: 0; max-width: 560px; text-wrap: balance">This is how the app picks your first camera, and its colours. There are 14, and a secret one turns up about once in 48 boxes.</p>
+<p style="margin: 0; max-width: 560px; text-wrap: balance">The app picks your first camera the same way. There are 14, and a secret one turns up about once in 48 boxes.</p>
 </div>
 </div>
 </div>
@@ -135,7 +134,7 @@ class Component extends DCLogic {
       const cell = el.avi.clientWidth > 640 ? 4 : 3;
       this.live.avi = run(el.avi, 'video', { cell });
       this.live.mp4 = run(el.mp4, 'video', { cell, changes: true });
-      this.live.box = window.PunkBlindBox.start(el.boxes, el.boxStage, el.cameras, (box) => {
+      this.live.box = window.PunkBlindBox.start(el.boxes, el.boxStage, (box) => {
         this.setState({ box }, () => { if (box.phase === 'named' && this.el.boxAgain) this.el.boxAgain.focus({ preventScroll: true }); });
       });
       this.live.fish = run(el.fish, 'fish', { x: el.fish.clientWidth > 760 ? 0.74 : 0.5, y: el.fish.clientWidth > 760 ? 0.5 : 0.2, start: 4 }, el.giveRoot);
@@ -157,7 +156,6 @@ class Component extends DCLogic {
       boxes: this.ref('boxes'),
       boxRoot: this.ref('boxRoot'),
       boxStage: this.ref('boxStage'),
-      cameras: this.ref('cameras'),
       boxAgain: this.ref('boxAgain'),
       boxClosed: phase === 'closed',
       boxNamed: phase === 'named',
